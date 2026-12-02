@@ -27,6 +27,19 @@
     canvas {
       display: block;
     }
+    /* Idle screensaver: hide the cursor and cover the window with the video */
+    body.screensaver, body.screensaver canvas {
+      cursor: none;
+    }
+    .screensaver-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      background: #000;
+      z-index: 10;
+    }
   </style>
 </head>
 <body>

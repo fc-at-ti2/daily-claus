@@ -72,11 +72,14 @@ daily-claus/
 ├── stories.js        # All content: rulebook tabs, 25 stories, front-page copy
 ├── game.js           # CONFIG, SoundFX synth, and the 4 Phaser scenes
 ├── assets/images/    # Backgrounds, portraits, stamps, UI art (optional!)
+├── assets/videos/    # Looping videos for the idle screensaver
 ├── docs/             # PRD, spec, architecture, art direction, ADRs
 └── AGENTS.md         # Rules for AI coding agents working on this repo
 ```
 
 **Scene flow:** `BootScene` → `TitleScene` → `NewsroomScene` → `GameOverScene` → (play again)
+
+**Screensaver:** after 10 minutes with no input, `ScreensaverScene` randomly shows either a snowy *Merry Christmas!* greeting or a looping full-window video from `CONFIG.IDLE.videos`. Any key press or mouse movement returns to the title screen. Add `?idle=5` to the URL to trigger it after 5 seconds when testing.
 
 ---
 
