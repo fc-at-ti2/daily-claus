@@ -131,6 +131,16 @@ const CONFIG = {
     alert: { high: 880, low: 660, dur: 0.1, gain: 0.08 }
   },
 
+  // Screensaver after inactivity. Override for testing with ?idle=<seconds> in the URL.
+  IDLE: {
+    timeoutMs: 10 * 60 * 1000,
+    checkMs: 1000,
+    wakeGraceMs: 800, // ignore input right after the screensaver appears (stray pointermove)
+    fadeMs: 600,
+    videos: ['assets/videos/it_architect-chill.mp4'],
+    greeting: { y: 330, size: 96, subY: 430, subSize: 28, glowMs: 1800, band: { y: 375, h: 230, alpha: 0.45 } }
+  },
+
   SNOW: {
     texture: 'fx_snow',
     lifespan: 14000,
@@ -1757,6 +1767,150 @@ class GameOverScene extends Phaser.Scene {
 }
 
 // ════════════════════════════════════════════════════════════════════
+// ScreensaverScene — shown after CONFIG.IDLE.timeoutMs without input.
+//   mode 'greeting': title background + snow + Merry Christmas message
+//   mode 'video':    a looping full-window video from CONFIG.IDLE.videos
+// Any key or mouse movement returns to the TitleScene (handled by Idle).
+// ════════════════════════════════════════════════════════════════════
+class ScreensaverScene extends Phaser.Scene {
+  constructor() {
+    super('ScreensaverScene');
+  }
+
+  init(data) {
+    const videos = CONFIG.IDLE.videos || [];
+    const modes = videos.length ? ['greeting', 'video'] : ['greeting'];
+    this.mode = (data && data.mode) || Phaser.Utils.Array.GetRandom(modes);
+    this.waking = false;
+  }
+
+  create() {
+    const { WIDTH: W, HEIGHT: H } = CONFIG;
+    // The greeting is always drawn: it is also the fallback if the video can't play.
+    this.add.image(W / 2, H / 2, Assets.ensure(this, 'bg_title')).setDisplaySize(W, H);
+    addSnow(this, { x: 0, y: 0, w: W, h: H });
+    this.createGreeting();
+
+    if (this.mode === 'video') this.playVideo(Phaser.Utils.Array.GetRandom(CONFIG.IDLE.videos));
+
+    document.body.classList.add('screensaver');
+    this.events.once('shutdown', () => this.cleanup());
+    this.cameras.main.fadeIn(CONFIG.IDLE.fadeMs, 0, 0, 0);
+  }
+
+  createGreeting() {
+    const G = CONFIG.IDLE.greeting;
+    const copy = Object.assign(
+      { greeting: 'Merry Christmas!', subline: 'From everyone at The Daily Claus' },
+      (window.GAME_DATA && window.GAME_DATA.screensaver) || {}
+    );
+    const shadow = { offsetX: 0, offsetY: 4, color: '#000000', blur: 18, fill: true };
+    this.add.rectangle(CONFIG.WIDTH / 2, G.band.y, CONFIG.WIDTH, G.band.h, CONFIG.COLORS.night, G.band.alpha);
+    const title = this.add
+      .text(CONFIG.WIDTH / 2, G.y, copy.greeting, textStyle(G.size, { fontFamily: CONFIG.FONTS.HEADLINE, fontStyle: '900', color: CONFIG.CSS.parchment, shadow }))
+      .setOrigin(0.5);
+    this.add
+      .text(CONFIG.WIDTH / 2, G.subY, copy.subline, textStyle(G.subSize, { fontStyle: '600', color: CONFIG.CSS.gold, shadow }))
+      .setOrigin(0.5);
+    this.tweens.add({ targets: title, scale: 1.04, duration: G.glowMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
+  /** Full-window looping video as a DOM overlay; muted so browsers allow autoplay. */
+  playVideo(src) {
+    const v = document.createElement('video');
+    v.className = 'screensaver-video';
+    Object.assign(v, { src, muted: true, loop: true, autoplay: true, playsInline: true });
+    v.setAttribute('muted', '');
+    // Fall back to the greeting if this element can't play (ignore stale elements' events).
+    const fail = () => {
+      if (this.video === v) this.removeVideo();
+    };
+    v.addEventListener('error', fail);
+    document.body.appendChild(v);
+    this.video = v;
+    const p = v.play();
+    if (p && p.catch) p.catch(fail);
+  }
+
+  removeVideo() {
+    if (!this.video) return;
+    this.video.pause();
+    this.video.removeAttribute('src');
+    this.video.load();
+    this.video.remove();
+    this.video = null;
+  }
+
+  wake() {
+    if (this.waking) return;
+    this.waking = true;
+    this.removeVideo();
+    // Short fade so the waking key/click isn't also handled by the TitleScene.
+    this.cameras.main.fadeOut(CONFIG.TITLE.fadeMs, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('TitleScene'));
+  }
+
+  cleanup() {
+    this.removeVideo();
+    document.body.classList.remove('screensaver');
+  }
+}
+
+/** Tracks the last keyboard/mouse activity and swaps in the screensaver when idle. */
+const Idle = {
+  lastActivity: Date.now(),
+  shownAt: 0,
+
+  timeoutMs() {
+    const s = parseFloat(new URLSearchParams(window.location.search).get('idle'));
+    return s > 0 ? s * 1000 : CONFIG.IDLE.timeoutMs;
+  },
+
+  start(game) {
+    this.game = game;
+    const timeout = this.timeoutMs();
+    const onActivity = () => this.activity();
+    ['keydown', 'pointermove', 'pointerdown', 'wheel', 'touchstart'].forEach((type) =>
+      window.addEventListener(type, onActivity, { passive: true })
+    );
+    setInterval(() => {
+      if (!this.isShowing() && Date.now() - this.lastActivity >= timeout) this.show();
+    }, CONFIG.IDLE.checkMs);
+  },
+
+  scene() {
+    return this.game.scene.getScene('ScreensaverScene');
+  },
+
+  // Tracked here rather than via scene status: Phaser applies scene changes on its
+  // next frame, which never comes while the tab is hidden.
+  showing: false,
+
+  isShowing() {
+    return this.showing;
+  },
+
+  show(mode) {
+    const mgr = this.game && this.game.isBooted ? this.game.scene : null;
+    if (!mgr || this.showing || !mgr.isActive('TitleScene') && !mgr.isActive('NewsroomScene') && !mgr.isActive('GameOverScene')) return;
+    this.showing = true;
+    this.shownAt = Date.now();
+    mgr.getScenes(true).forEach((s) => s.scene.stop());
+    mgr.start('ScreensaverScene', mode ? { mode } : undefined);
+  },
+
+  activity() {
+    this.lastActivity = Date.now();
+    if (!this.showing || Date.now() - this.shownAt < CONFIG.IDLE.wakeGraceMs) return;
+    const ss = this.scene();
+    if (ss.sys.isActive()) {
+      this.showing = false;
+      ss.wake();
+    }
+  }
+};
+
+// ════════════════════════════════════════════════════════════════════
 // Bootstrap — wait for web fonts so Phaser text never renders in fallback
 // ════════════════════════════════════════════════════════════════════
 function waitForFonts() {
@@ -1777,11 +1931,13 @@ waitForFonts().then(() => {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH
     },
-    scene: [BootScene, TitleScene, NewsroomScene, GameOverScene]
+    scene: [BootScene, TitleScene, NewsroomScene, GameOverScene, ScreensaverScene]
   });
 
   // If the page loads while its container is 0×0 (hidden tab/pane), FIT can stick at
   // zero size. Re-measure whenever the parent's size changes.
+  Idle.start(window.game);
+
   const unlockAudio = () => sfx.unlock();
   window.addEventListener('pointerdown', unlockAudio);
   window.addEventListener('keydown', unlockAudio);

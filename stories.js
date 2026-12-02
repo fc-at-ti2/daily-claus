@@ -552,5 +552,11 @@ window.GAME_DATA = {
       subhead: "Fake news hits the front page in Christmas Eve scandal",
       caption: "SUSPECT AT LARGE: last seen in a fake white beard."
     }
+  },
+
+  // Idle screensaver greeting (shown after 10 minutes without input)
+  screensaver: {
+    greeting: "Merry Christmas!",
+    subline: "From everyone at The Daily Claus"
   }
 };
