@@ -203,6 +203,7 @@ const CONFIG = {
     { key: 'char_toy_elf', w: 400, h: 400, kind: 'char', label: 'TOY ELF', tint: '#2F9E44' },
     { key: 'char_rudolph', w: 400, h: 400, kind: 'char', label: 'RUDOLPH' },
     { key: 'char_grinch_disguise', w: 400, h: 400, kind: 'char', label: 'GRINCH?', tint: '#2F9E44' },
+    { key: 'char_it_architect', w: 400, h: 400, kind: 'char', label: 'TDD ARCHITECT', tint: '#2F9E44' },
     { key: 'stamp_publish', w: 256, h: 128, kind: 'stamp', label: 'PUBLISHED', tint: '#2F9E44' },
     { key: 'stamp_spike', w: 256, h: 128, kind: 'stamp', label: 'FAKE NEWS', tint: '#C92A2A' },
     { key: 'ui_story_card', w: 504, h: 460, kind: 'ui', label: 'STORY CARD' },

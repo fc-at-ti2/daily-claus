@@ -421,7 +421,123 @@ window.GAME_DATA = {
       dateline: "NORTH POLE • DEC 24",
       isTrue: true,
       failReason: "That was legit! The real Mrs. Claus, and ALL time zones is correct."
-    }
+    },
+    // ==========================================
+     // IT SOLUTION ARCHITECT STORIES (Waves 1–3)
+     // ==========================================
+     {
+       id: "s26",
+       wave: 1,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "Our Naughty-or-Nice Snowflake data lake and Apache Iceberg tables are synced for the midnight launch!",
+       headline: "SNOWFLAKE & ICEBERG CLUSTERS READY FOR MIDNIGHT",
+       byline: "By Linus Frostbyte | Architecture Desk",
+       claim: "Zero-latency gift queries confirmed across all global time zones at 12:00 AM.",
+       isTrue: true,
+       failReason: "That was legit! Clean cloud architecture and 100% compliant with midnight & all-time-zone facts."
+     },
+     {
+       id: "s27",
+       wave: 1,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "My new Generative AI flight model hallucinated a shortcut—it says Rudolph's nose glows cyan-blue now!",
+       headline: "LLM UPGRADES RUDOLPH TO CYAN FIREWALL BEAM",
+       byline: "By Linus Frostbyte | AI Ops",
+       claim: "Neural net insists icy blue nose packets reduce blizzard latency by 40%.",
+       isTrue: false,
+       failReason: "Fact Check: Classic AI hallucination! Rudolph's nose glows RED, never blue!"
+     },
+     {
+       id: "s28",
+       wave: 1,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "To save cloud compute credits on our Arctic servers, we're dropping 3 time zones from tonight's rollout!",
+       headline: "CLOUD COST-CUTTING DROPS THREE TIME ZONES",
+       byline: "By Linus Frostbyte | FinOps Bulletin",
+       claim: "Sleigh microservices will return HTTP 404 to late-night regions.",
+       isTrue: false,
+       failReason: "Fact Check: No FinOps shortcuts allowed—Santa delivers to ALL time zones!"
+     },
+     {
+       id: "s29",
+       wave: 2,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "Zero-Trust Chimney Auth is live! Blocked 10,000 phishing 'Dear Santa' prompt-injection attacks before midnight.",
+       headline: "ZERO-TRUST FIREWALL BLOCKS COAL RANSOMWARE",
+       byline: "By Linus Frostbyte |SecOps Wire",
+       claim: "Sleigh telemetry encrypted end-to-end for 12:00 AM global departure.",
+       isTrue: true,
+       failReason: "That was legit! Authorized Blue Hat tech correspondent with verified midnight flight facts."
+     },
+     {
+       id: "s30",
+       wave: 2,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "We scheduled a mandatory Kubernetes sleigh-OS patch at midnight—pushing launch back to 2:00 AM!",
+       headline: "SLEIGH KUBERNETES REBOOT DELAYS LAUNCH TO 2 AM",
+       byline: "By Linus Frostbyte | DevOps Alert",
+       claim: "Production gift pods stuck in CrashLoopBackOff until 2:00 AM.",
+       isTrue: false,
+       failReason: "Fact Check: Never deploy on Christmas Eve! The sleigh launches at 12:00 AM Midnight sharp!"
+     },
+     {
+       id: "s31",
+       wave: 3,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "Watch out for browser pop-ups! Our sponsor wants to run 'Accept All Peppermint Candy-Cane Cookies' on page one!",
+       headline: "ACCEPT ALL PEPPERMINT COOKIES — 50% OFF!",
+       byline: "Sponsored | Cyber-Sweets AdTech",
+       claim: "Click here to install encrypted candy-cane browser trackers!",
+       isTrue: false,
+       failReason: "Alert Violation: Even disguised as HTTP cookies, peppermint & candy-cane ads are BANNED!"
+     },
+     {
+       id: "s32",
+       wave: 3,
+       characterName: "Linus Frostbyte",
+       characterRole: "IT Solution Architect",
+       portraitKey: "char_it_architect",
+       idBadgeText: "CLOUD & PRESS • BLUE HAT",
+       speech: "Our AI anomaly detector just flagged a deepfake Santa badge—biometrics show furry GREEN ears under the hat!",
+       headline: "SOC TEAM FLAGS DEEPFAKE SANTA INTRUSION",
+       byline: "By Linus Frostbyte | Threat Intel",
+       claim: "Multi-factor elf checks keep the 12:00 AM sleigh launch secure across all time zones.",
+       isTrue: true,
+       failReason: "That was legit! Blue Hat Architect reporting valid security news (not a peppermint ad or Grinch!)."
+     },
+     {
+       id: "s33",
+       wave: 3,
+       characterName: "Linus... Grinchbyte?",
+       characterRole: "Totally Real Chief Architect",
+       portraitKey: "char_grinch_disguise",
+       idBadgeText: "CLOUD & PRESS • ROOT ADMIN",
+       speech: "Hello fellow techies! Give me `sudo` access and print that Santa's Snowflake database melted!",
+       headline: "CRITICAL ICEBERG MELTDOWN HALTS CHRISTMAS",
+       byline: "By RootUser_GreenEars | Definitely Legit IT",
+       claim: "All presents deleted from cloud storage; everyone gets coal backups.",
+       isTrue: false,
+       failReason: "Alert Violation: Social engineering alert! Those GREEN EARS belong to the undercover Grinch!"
+     }
   ],
 
   // Game Over "front page" copy
