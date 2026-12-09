@@ -79,7 +79,7 @@ daily-claus/
 
 **Scene flow:** `BootScene` → `TitleScene` → `NewsroomScene` → `GameOverScene` → (play again)
 
-**Screensaver:** after 10 minutes with no input, `ScreensaverScene` randomly shows either a snowy *Merry Christmas!* greeting or a looping full-window video from `CONFIG.IDLE.videos`. Any key press or mouse movement returns to the title screen. Add `?idle=5` to the URL to trigger it after 5 seconds when testing.
+**Screensaver:** after 10 minutes with no input, `ScreensaverScene` randomly shows either a snowy *Merry Christmas!* greeting or a looping full-window video from `CONFIG.IDLE.videos`. Every 20 seconds a toast invites the player back for a few seconds. Any key press or mouse movement returns to the title screen. Add `?idle=5` to the URL to trigger it after 5 seconds when testing.
 
 ---
 

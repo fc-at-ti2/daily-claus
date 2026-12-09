@@ -40,6 +40,30 @@
       background: #000;
       z-index: 10;
     }
+    .screensaver-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 6vh;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      z-index: 20;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 2px solid #F59F00;
+      background: rgba(15, 26, 51, 0.88);
+      color: #F6EFE0;
+      font: 600 clamp(15px, 2.2vw, 24px) "Inter", "Helvetica Neue", Arial, sans-serif;
+      width: max-content;
+      max-width: 88vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .screensaver-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>

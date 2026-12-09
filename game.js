@@ -138,7 +138,9 @@ const CONFIG = {
     wakeGraceMs: 800, // ignore input right after the screensaver appears (stray pointermove)
     fadeMs: 600,
     videos: ['assets/videos/it_architect-chill.mp4'],
-    greeting: { y: 330, size: 96, subY: 430, subSize: 28, glowMs: 1800, band: { y: 375, h: 230, alpha: 0.45 } }
+    greeting: { y: 330, size: 96, subY: 430, subSize: 28, glowMs: 1800, band: { y: 375, h: 230, alpha: 0.45 } },
+    // "Press any key to play" toast, repeated while the screensaver runs
+    toast: { firstDelayMs: 3000, intervalMs: 20000, visibleMs: 5000 }
   },
 
   SNOW: {
@@ -1793,6 +1795,8 @@ class ScreensaverScene extends Phaser.Scene {
 
     if (this.mode === 'video') this.playVideo(Phaser.Utils.Array.GetRandom(CONFIG.IDLE.videos));
 
+    this.scheduleToast();
+
     document.body.classList.add('screensaver');
     this.events.once('shutdown', () => this.cleanup());
     this.cameras.main.fadeIn(CONFIG.IDLE.fadeMs, 0, 0, 0);
@@ -1813,6 +1817,27 @@ class ScreensaverScene extends Phaser.Scene {
       .text(CONFIG.WIDTH / 2, G.subY, copy.subline, textStyle(G.subSize, { fontStyle: '600', color: CONFIG.CSS.gold, shadow }))
       .setOrigin(0.5);
     this.tweens.add({ targets: title, scale: 1.04, duration: G.glowMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
+  /**
+   * DOM toast (so it sits above the video overlay too) that regularly invites the
+   * player back, then slides away after CONFIG.IDLE.toast.visibleMs.
+   */
+  scheduleToast() {
+    const T = CONFIG.IDLE.toast;
+    const data = (window.GAME_DATA && window.GAME_DATA.screensaver) || {};
+    const el = document.createElement('div');
+    el.className = 'screensaver-toast';
+    el.textContent = data.toast || 'Press any key or move the mouse to play!';
+    document.body.appendChild(el);
+    this.toast = el;
+
+    const show = () => {
+      el.classList.add('visible');
+      this.time.delayedCall(T.visibleMs, () => el.classList.remove('visible'));
+    };
+    this.time.delayedCall(T.firstDelayMs, show);
+    this.time.addEvent({ delay: T.intervalMs, startAt: T.intervalMs - T.firstDelayMs, loop: true, callback: show });
   }
 
   /** Full-window looping video as a DOM overlay; muted so browsers allow autoplay. */
@@ -1852,6 +1877,10 @@ class ScreensaverScene extends Phaser.Scene {
 
   cleanup() {
     this.removeVideo();
+    if (this.toast) {
+      this.toast.remove();
+      this.toast = null;
+    }
     document.body.classList.remove('screensaver');
   }
 }
