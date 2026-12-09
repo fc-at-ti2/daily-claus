@@ -557,6 +557,7 @@ window.GAME_DATA = {
   // Idle screensaver greeting (shown after 10 minutes without input)
   screensaver: {
     greeting: "Merry Christmas!",
-    subline: "From everyone at The Daily Claus"
+    subline: "From everyone at The Daily Claus",
+    toast: "🎄 Press any key or move the mouse to play!"
   }
 };
